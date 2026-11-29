@@ -212,7 +212,7 @@
 </label>
 <label>Цена, ₽<input name="price" type="number" required min="0" step="0.01">
 </label>
-<label>Доступность<select name="active" ><option value="yes">Доступна</option><option value="no">Неактивна</option></select>
+<label>Доступность<select name="active"><option value="yes">Доступна</option><option value="unavailable">Недоступна</option><option value="no">Неактивна</option></select>
 </label>
 </div>
 <footer><button type="button" data-close>Отмена</button><button type="submit" disabled>Сохранить</button>
@@ -229,6 +229,7 @@
 </label>
 <div id="recipe-items">
 </div>
+<button type="button" id="recipe-add">+ Ингредиент</button>
 <label>Объём выпуска для расчёта<input name="yield" type="number" value="1" min="1" step="1" required>
 </label>
 <div id="recipe-preview">
@@ -251,7 +252,9 @@
 <label>Логин<input name="login" type="text" required>
 </label>
 
-<label>Роль<select name="role" ><option value="orders">Бариста</option><option value="stock">Кладовщик</option><option value="management">Администратор</option></select>
+<label>Пароль<input name="password" type="password" minlength="8" maxlength="128" autocomplete="new-password">
+</label>
+<label>Роль<select name="role"><option value="barista">Бариста</option><option value="storekeeper">Кладовщик</option><option value="administrator">Администратор</option></select>
 </label>
 <label>Статус<select name="active" ><option value="yes">Активна</option><option value="no">Деактивирована</option></select>
 </label>

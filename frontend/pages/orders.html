@@ -31,7 +31,7 @@
 <label>Поиск заказа<input name="query" type="search" data-filter disabled placeholder="Номер или позиция">
 </label>
 </div>
-<p class="pad" id="orders">Заказов нет</p>
+<div id="orders"><p class="pad">Заказов нет</p></div>
 </section>
 <dialog id="order-form" class="order-compose" aria-labelledby="order-form-title">
 <form data-action="order-form">
@@ -42,10 +42,8 @@
 <div class="product-grid" id="order-items" aria-label="Позиции заказа">
 <div class="cart-item"><button type="button" class="add-tile" data-open="order-catalog" aria-label="Открыть меню">+</button><span class="product-label">Открыть меню</span></div>
 </div>
-<label>Пожелания<textarea name="note" rows="2"></textarea>
-</label>
 </div>
-<footer><button type="button" data-close>Отменить</button><button type="submit" id="save-order" disabled>Создать заказ</button>
+<footer><strong id="order-total"></strong><button type="button" data-close>Отменить</button><button type="submit" id="save-order" disabled>Создать заказ</button>
 </footer>
 </form>
 </dialog>
@@ -54,7 +52,7 @@
 <header><h2 id="catalog-title">Добавить позицию</h2><button type="button" data-close aria-label="Закрыть">×</button></header>
 <div class="fields">
 <div id="catalog-categories" class="tabs" aria-label="Категории меню"></div>
-<p id="catalog-items">В меню пока нет позиций.</p>
+<div class="actions" id="catalog-items">В меню пока нет позиций.</div>
 </div>
 </form>
 </dialog>

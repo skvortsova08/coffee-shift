@@ -97,7 +97,7 @@
 <div>
 <h1>Инвентаризация</h1><p>Фактические и учётные остатки</p>
 </div>
-<div class="actions"><button type="button" id="new-count" disabled>+ Новая ведомость</button>
+<div class="actions"><label>История ведомостей<select id="inventory-picker"></select></label><button type="button" id="new-count" disabled>+ Новая ведомость</button>
 </div>
 </div>
 <section class="panel" >
@@ -113,7 +113,7 @@
 </tbody>
 </table>
 </div>
-<div class="actions pad"><button type="submit" name="operation" value="review" disabled>Сверить остатки</button><button type="button" data-open="confirm-count" id="approve-count">Подтвердить ведомость</button>
+<div class="actions pad"><button type="submit" name="operation" value="review" disabled>Сверить остатки</button><button type="submit" name="operation" value="draft" disabled>Сохранить черновик</button><button type="button" data-open="confirm-count" id="approve-count" disabled>Подтвердить ведомость</button>
 </div>
 </form>
 </section>
@@ -176,7 +176,7 @@
 <option value="other">Другое</option>
 </select>
 </label>
-<label>Единица<select name="unit" ><option value="л">л</option><option value="кг">кг</option><option value="шт.">шт.</option></select>
+<label>Единица<select name="unit"><option value="g">г</option><option value="ml">мл</option><option value="pcs">шт.</option></select>
 </label>
 <label>Минимальный остаток<input name="min" type="number" required min="0" step="0.001">
 </label>

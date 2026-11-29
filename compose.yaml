@@ -1,0 +1,47 @@
+services:
+  db:
+    image: postgres:19.0-trixie
+    restart: unless-stopped
+    entrypoint:
+      - sh
+      - -ec
+      - |
+        if [ -s /var/lib/postgresql/PG_VERSION ]; then
+          echo "В томе обнаружена база со старой разметкой. Восстановите её из резервной копии в PostgreSQL 19." >&2
+          exit 1
+        fi
+        exec docker-entrypoint.sh "$$@"
+      - --
+    command: ["postgres"]
+    environment:
+      POSTGRES_DB: coffee
+      POSTGRES_USER: coffee
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-coffee_demo}
+    volumes:
+      - coffee_data:/var/lib/postgresql
+      - ./coffee_db.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./app/demo.sql:/docker-entrypoint-initdb.d/02-demo.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U coffee -d coffee"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+  web:
+    build: .
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-coffee_demo}
+      SECURE_COOKIE: ${SECURE_COOKIE:-0}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/', timeout=2).close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+volumes:
+  coffee_data:

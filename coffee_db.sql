@@ -66,6 +66,12 @@ CREATE TABLE users (
     is_active boolean NOT NULL DEFAULT true
 );
 
+CREATE TABLE sessions (
+    token_hash text PRIMARY KEY,
+    user_id bigint NOT NULL REFERENCES users (id),
+    expires_at timestamptz NOT NULL
+);
+
 CREATE TABLE suppliers (
     id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     name text NOT NULL,
@@ -76,6 +82,7 @@ CREATE TABLE ingredients (
     id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     unit_id smallint NOT NULL REFERENCES measurement_units (id),
     name text NOT NULL,
+    kind text NOT NULL DEFAULT 'other' CHECK (kind IN ('beans', 'milk', 'topping', 'food', 'other')),
     min_qty numeric(14,3) NOT NULL DEFAULT 0 CHECK (min_qty >= 0),
     target_qty numeric(14,3) CHECK (target_qty >= 0),
     is_active boolean NOT NULL DEFAULT true
@@ -90,8 +97,8 @@ CREATE TABLE toppings (
 );
 
 WITH new_milk_ingredients AS (
-    INSERT INTO ingredients (unit_id, name)
-    SELECT measurement_units.id, milk.name
+    INSERT INTO ingredients (unit_id, name, kind)
+    SELECT measurement_units.id, milk.name, 'milk'
     FROM measurement_units
     CROSS JOIN (VALUES
         ('Обычное молоко'),
@@ -106,8 +113,8 @@ INSERT INTO milk_types (ingredient_id)
 SELECT id FROM new_milk_ingredients;
 
 WITH new_topping_ingredients AS (
-    INSERT INTO ingredients (unit_id, name)
-    SELECT measurement_units.id, topping.name
+    INSERT INTO ingredients (unit_id, name, kind)
+    SELECT measurement_units.id, topping.name, 'topping'
     FROM measurement_units
     CROSS JOIN (VALUES
         ('Ванильный сироп'),
