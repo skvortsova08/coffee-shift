@@ -12,7 +12,7 @@
 | `frontend/` | Страница входа, страницы заказов, склада и администрирования, стили и JavaScript для работы с API. |
 | `coffee_db.sql`, `app/demo.sql` | Схема PostgreSQL и демонстрационные данные. |
 | `Dockerfile`, `compose.yaml` | Сборка приложения и запуск приложения вместе с PostgreSQL. |
-| `scripts/deploy-ubuntu.sh` | Установка Docker при необходимости и развёртывание проекта на Ubuntu. |
+| `scripts/install.sh` | Скрипт установки проекта. |
 
 ## Установка и запуск
 
