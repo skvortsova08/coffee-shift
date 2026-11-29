@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Управление — КофеСмена</title>
+<link rel="stylesheet" href="../styles/styles.css">
+<script src="../scripts/app.js" defer>
+</script>
+</head>
+<body data-page="management">
+<header class="top"><a class="brand" href="management.html"><span class="mark" aria-hidden="true">К</span> КофеСмена</a><span class="top-label">Администратор</span>
+</header>
+<div class="layout">
+<aside class="side">
+<nav aria-label="Разделы"><a href="#reports" data-section="reports">Отчёты</a><a href="#menu" data-section="menu">Меню и техкарты</a><a href="#employees" data-section="employees">Сотрудники</a><a href="#order-journal" data-section="order-journal">Журнал заказов</a>
+</nav><a class="exit" href="../index.html">Выйти <span aria-hidden="true">↗</span></a>
+</aside>
+<main id="main">
+<section id="reports" class="screen" hidden>
+<div class="page-heading">
+<div>
+<h1>Управление</h1><p>Отчёты по работе кофейни</p>
+</div>
+<div class="actions">
+<label>Период<select name="period" data-filter disabled><option value="today">Сегодня</option><option value="week">Последние 7 дней</option><option value="all">Всё время</option><option value="custom">Другой период</option></select>
+</label>
+<label data-custom-period hidden>С<input name="report-from" type="date" data-filter disabled>
+</label>
+<label data-custom-period hidden>По<input name="report-to" type="date" data-filter disabled>
+</label>
+</div>
+</div>
+<div class="tabs" aria-label="Виды отчётов"><button type="button" data-report="overview" disabled>Обзор</button><button type="button" data-report="sales" disabled>Продажи</button><button type="button" data-report="stock" disabled>Остатки</button><button type="button" data-report="movement" disabled>Движение запасов</button>
+</div>
+<div class="metrics" id="metrics">
+</div>
+<div class="split">
+<div data-report-panel="sales">
+<section class="panel" >
+<h2>Завершённые заказы</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead><tr><th scope="col">Заказ</th><th scope="col">Время</th><th scope="col">Сумма</th><th scope="col">Статус</th></tr>
+</thead>
+<tbody id="sales">
+<tr><td colspan="4">Нет данных</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="panel" >
+<h2>Популярные позиции</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead><tr><th scope="col">Позиция</th><th scope="col">Продано</th><th scope="col">Выручка</th></tr>
+</thead>
+<tbody id="popular">
+<tr><td colspan="3">Нет данных</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<div data-report-panel="stock">
+<section class="panel" >
+<h2>Остатки ингредиентов</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead><tr><th scope="col">Ингредиент</th><th scope="col">Тип</th><th scope="col">Остаток</th><th scope="col">Мин.</th><th scope="col">Состояние</th></tr>
+</thead>
+<tbody id="balances">
+<tr><td colspan="5">Нет данных</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="panel" >
+<h2>Список к закупке</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead><tr><th scope="col">Ингредиент</th><th scope="col">До минимума</th><th scope="col">К пополнению</th></tr>
+</thead>
+<tbody id="purchase">
+<tr><td colspan="3">Нет данных</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</div>
+<div data-report-panel="movement">
+<section class="panel" >
+<h2>Движение запасов</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead><tr><th scope="col">Дата и время</th><th scope="col">Операция</th><th scope="col">Ингредиент</th><th scope="col">Изменение</th><th scope="col">Основание</th><th scope="col">Сотрудник</th></tr>
+</thead>
+<tbody id="movements">
+<tr><td colspan="6">Нет данных</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</section>
+<section id="menu" class="screen" hidden>
+<div class="page-heading">
+<div>
+<h1>Меню и техкарты</h1><p>Категории, цены и нормативы расхода</p>
+</div>
+<div class="actions"><button type="button" data-open="category-form">+ Категория</button><button type="button" data-open="product-form">+ Позиция</button><button type="button" data-open="recipe-form">+ Техкарта</button>
+</div>
+</div>
+<section class="panel" >
+<h2>Позиции меню</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead><tr><th scope="col">Позиция</th><th scope="col">Категория</th><th scope="col">Цена</th><th scope="col">Доступность</th><th scope="col">Техкарта</th></tr>
+</thead>
+<tbody id="products">
+<tr><td colspan="5">Нет данных</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="panel" >
+<h2>Категории</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead><tr><th scope="col">Название</th></tr>
+</thead>
+<tbody id="categories">
+<tr><td colspan="1">Нет данных</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="employees" class="screen" hidden>
+<div class="page-heading">
+<div>
+<h1>Сотрудники</h1><p>Учётные записи и доступ</p>
+</div>
+<div class="actions"><button type="button" data-open="employee-form">+ Сотрудник</button>
+</div>
+</div>
+<div class="filters"><label>Статус учётной записи<select name="employee-status" data-filter disabled><option value="">Все сотрудники</option><option value="active">Только активные</option><option value="inactive">Только деактивированные</option></select></label></div><section class="panel" >
+<h2>Учётные записи</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead><tr><th scope="col">Имя</th><th scope="col">Логин</th><th scope="col">Роль</th><th scope="col">Статус</th><th scope="col">Доступ</th></tr>
+</thead>
+<tbody id="employees-list">
+<tr><td colspan="5">Нет данных</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="order-journal" class="screen" hidden>
+<div class="page-heading">
+<div>
+<h1>Журнал заказов</h1><p>Состав, стоимость и ответственные сотрудники</p>
+</div>
+</div>
+<div class="filters">
+<label>Поиск<input name="query" type="search" data-filter disabled placeholder="Номер или позиция">
+</label>
+<label>Статус<select name="status" data-filter disabled><option value="">Все статусы</option><option value="new">Новый</option><option value="work">В работе</option><option value="done">Завершён</option><option value="cancel">Отменён</option></select>
+</label>
+<label>С<input name="from" type="date" data-filter disabled>
+</label>
+<label>По<input name="to" type="date" data-filter disabled>
+</label>
+</div>
+<section class="panel" >
+<h2>Все заказы</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead><tr><th scope="col">Заказ</th><th scope="col">Принят</th><th scope="col">Состав</th><th scope="col">Сумма</th><th scope="col">Статус</th><th scope="col">Сотрудник</th></tr>
+</thead>
+<tbody id="journal">
+<tr><td colspan="6">Нет данных</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<dialog id="category-form" aria-labelledby="category-form-title">
+<form data-action="category-form">
+<header>
+<h2 id="category-form-title">Категория</h2><button type="button" data-close aria-label="Закрыть">×</button>
+</header>
+<div class="fields"><input type="hidden" name="id">
+<label>Название<input name="name" type="text" required>
+</label>
+</div>
+<footer><button type="button" data-close>Отмена</button><button type="submit" disabled>Сохранить</button>
+</footer>
+</form>
+</dialog>
+<dialog id="product-form" aria-labelledby="product-form-title">
+<form data-action="product-form">
+<header>
+<h2 id="product-form-title">Позиция меню</h2><button type="button" data-close aria-label="Закрыть">×</button>
+</header>
+<div class="fields"><input type="hidden" name="id">
+<label>Название<input name="name" type="text" required>
+</label>
+<label>Категория<select name="category" data-options="categories" required></select>
+</label>
+<label>Цена, ₽<input name="price" type="number" required min="0" step="0.01">
+</label>
+<label>Доступность<select name="active" ><option value="yes">Доступна</option><option value="no">Неактивна</option></select>
+</label>
+</div>
+<footer><button type="button" data-close>Отмена</button><button type="submit" disabled>Сохранить</button>
+</footer>
+</form>
+</dialog>
+<dialog id="recipe-form" aria-labelledby="recipe-form-title">
+<form data-action="recipe-form">
+<header>
+<h2 id="recipe-form-title">Технологическая карта</h2><button type="button" data-close aria-label="Закрыть">×</button>
+</header>
+<div class="fields">
+<label>Позиция меню<select name="product" data-options="products" required></select>
+</label>
+<div id="recipe-items">
+</div>
+<label>Объём выпуска для расчёта<input name="yield" type="number" value="1" min="1" step="1" required>
+</label>
+<div id="recipe-preview">
+</div>
+<div id="recipe-history">
+</div>
+</div>
+<footer><button type="button" data-close>Отмена</button><button type="submit" disabled>Сохранить версию</button>
+</footer>
+</form>
+</dialog>
+<dialog id="employee-form" aria-labelledby="employee-form-title">
+<form data-action="employee-form">
+<header>
+<h2 id="employee-form-title">Учётная запись</h2><button type="button" data-close aria-label="Закрыть">×</button>
+</header>
+<div class="fields"><input type="hidden" name="id">
+<label>Имя<input name="name" type="text" required>
+</label>
+<label>Логин<input name="login" type="text" required>
+</label>
+
+<label>Роль<select name="role" ><option value="orders">Бариста</option><option value="stock">Кладовщик</option><option value="management">Администратор</option></select>
+</label>
+<label>Статус<select name="active" ><option value="yes">Активна</option><option value="no">Деактивирована</option></select>
+</label>
+</div>
+<footer><button type="button" data-close>Отмена</button><button type="submit" disabled>Сохранить</button>
+</footer>
+</form>
+</dialog></main>
+</div>
+</body>
+</html>

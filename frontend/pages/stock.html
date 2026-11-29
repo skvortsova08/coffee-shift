@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Склад — КофеСмена</title>
+<link rel="stylesheet" href="../styles/styles.css">
+<script src="../scripts/app.js" defer>
+</script>
+</head>
+<body data-page="stock">
+<header class="top"><a class="brand" href="stock.html"><span class="mark" aria-hidden="true">К</span> КофеСмена</a><span class="top-label">Кладовщик</span>
+</header>
+<div class="layout">
+<aside class="side">
+<nav aria-label="Разделы"><a href="#balances-screen" data-section="balances-screen">Остатки</a><a href="#movement" data-section="movement">Движение</a><a href="#inventory" data-section="inventory">Инвентаризация</a>
+</nav><a class="exit" href="../index.html">Выйти <span aria-hidden="true">↗</span></a>
+</aside>
+<main id="main">
+<section id="balances-screen" class="screen" hidden>
+<div class="page-heading">
+<div>
+<h1>Склад</h1><p>Ингредиенты и движение запасов</p>
+</div>
+<div class="actions"><button type="button" data-open="receipt">Поступление</button><button type="button" data-open="manual">Ручное списание</button>
+</div>
+</div>
+<div class="split">
+<div>
+<section class="panel" >
+<h2>Остатки ингредиентов</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead><tr><th scope="col">Ингредиент</th><th scope="col">Тип</th><th scope="col">Остаток</th><th scope="col">Мин.</th><th scope="col">Состояние</th></tr>
+</thead>
+<tbody id="balances">
+<tr><td colspan="5">Нет данных</td></tr>
+</tbody>
+</table>
+</div>
+<div class="actions pad"><button type="button" data-open="ingredient-form">+ Ингредиент</button>
+</div>
+</section>
+<section class="panel" >
+<h2>Список к закупке</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead><tr><th scope="col">Ингредиент</th><th scope="col">До минимума</th><th scope="col">К пополнению</th></tr>
+</thead>
+<tbody id="purchase">
+<tr><td colspan="3">Нет данных</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<section class="panel" >
+<h2>Ведомость <span class="count-number"></span>
+</h2>
+<p id="inventory-summary" class="pad">Нет данных</p>
+<div class="pad"><a class="button" href="#inventory">Открыть ведомость</a>
+</div>
+</section>
+</div>
+</section>
+<section id="movement" class="screen" hidden>
+<div class="page-heading">
+<div>
+<h1>Журнал движения</h1><p>Поступления, списания и корректировки</p>
+</div>
+</div>
+<div class="filters">
+<label>Операция<select name="kind" data-filter disabled><option value="">Все операции</option><option value="receipt">Поступление</option><option value="manual">Ручное списание</option><option value="recipe">По техкарте</option><option value="count">Корректировка</option></select>
+</label>
+<label>Ингредиент<select name="ingredient" data-filter disabled data-options="ingredients"><option value="">Все ингредиенты</option></select>
+</label>
+<label>С<input name="from" type="date" data-filter disabled>
+</label>
+<label>По<input name="to" type="date" data-filter disabled>
+</label>
+</div>
+<section class="panel" >
+<h2>Операции</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead><tr><th scope="col">Дата и время</th><th scope="col">Операция</th><th scope="col">Ингредиент</th><th scope="col">Изменение</th><th scope="col">Основание</th><th scope="col">Сотрудник</th></tr>
+</thead>
+<tbody id="movements">
+<tr><td colspan="6">Нет данных</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="inventory" class="screen" hidden>
+<div class="page-heading">
+<div>
+<h1>Инвентаризация</h1><p>Фактические и учётные остатки</p>
+</div>
+<div class="actions"><button type="button" id="new-count" disabled>+ Новая ведомость</button>
+</div>
+</div>
+<section class="panel" >
+<h2>Ведомость <span class="count-number"></span>
+</h2>
+<form id="inventory-form"><p class="pad" id="count-status"></p>
+<div class="table-wrap" tabindex="0">
+<table>
+<thead><tr><th scope="col">Ингредиент</th><th scope="col">Учёт</th><th scope="col">Факт</th><th scope="col">Разница</th></tr>
+</thead>
+<tbody id="count-rows">
+<tr><td colspan="4">Нет данных</td></tr>
+</tbody>
+</table>
+</div>
+<div class="actions pad"><button type="submit" name="operation" value="review" disabled>Сверить остатки</button><button type="button" data-open="confirm-count" id="approve-count">Подтвердить ведомость</button>
+</div>
+</form>
+</section>
+</section>
+<dialog id="receipt" aria-labelledby="receipt-title">
+<form data-action="receipt">
+<header>
+<h2 id="receipt-title">Поступление</h2><button type="button" data-close aria-label="Закрыть">×</button>
+</header>
+<div class="fields">
+<label>Ингредиент<select name="ingredient" data-options="ingredients" required></select>
+</label>
+<label>Количество<input name="amount" type="number" required min="0.001" step="0.001">
+</label>
+<label>Дата поступления<input name="date" type="date" required>
+</label>
+<label>Поставщик<input name="supplier" type="text" >
+</label>
+<label>Сопроводительный документ<input name="document" type="text" >
+</label>
+</div>
+<footer><button type="button" data-close>Отмена</button><button type="submit" disabled>Подтвердить поступление</button>
+</footer>
+</form>
+</dialog>
+<dialog id="manual" aria-labelledby="manual-title">
+<form data-action="manual">
+<header>
+<h2 id="manual-title">Ручное списание</h2><button type="button" data-close aria-label="Закрыть">×</button>
+</header>
+<div class="fields">
+<label>Ингредиент<select name="ingredient" data-options="ingredients" required></select>
+</label>
+<label>Количество<input name="amount" type="number" required min="0.001" step="0.001">
+</label>
+<label>Причина<input name="reason" type="text" required>
+</label>
+<label>Ответственный сотрудник<input name="employee" type="text" readonly>
+</label>
+</div>
+<footer><button type="button" data-close>Отмена</button><button type="submit" disabled>Подтвердить списание</button>
+</footer>
+</form>
+</dialog>
+<dialog id="ingredient-form" aria-labelledby="ingredient-form-title">
+<form data-action="ingredient-form">
+<header>
+<h2 id="ingredient-form-title">Карточка ингредиента</h2><button type="button" data-close aria-label="Закрыть">×</button>
+</header>
+<div class="fields"><input type="hidden" name="id">
+<label>Название<input name="name" type="text" required>
+</label>
+<label>Тип ингредиента
+<select name="type" required>
+<option value="" disabled selected>Выберите тип</option>
+<option value="beans">Зёрна</option>
+<option value="milk">Молоко</option>
+<option value="topping">Топпинг</option>
+<option value="food">Еда</option>
+<option value="other">Другое</option>
+</select>
+</label>
+<label>Единица<select name="unit" ><option value="л">л</option><option value="кг">кг</option><option value="шт.">шт.</option></select>
+</label>
+<label>Минимальный остаток<input name="min" type="number" required min="0" step="0.001">
+</label>
+<label>Целевой остаток<input name="target" type="number" min="0" step="0.001">
+</label>
+<label>Статус<select name="active" ><option value="yes">Активен</option><option value="no">Неактивен</option></select>
+</label>
+</div>
+<footer><button type="button" data-close>Отмена</button><button type="submit" disabled>Сохранить</button>
+</footer>
+</form>
+</dialog>
+<dialog id="confirm-count" aria-labelledby="confirm-count-title">
+<form data-action="confirm-count">
+<header>
+<h2 id="confirm-count-title">Подтверждение ведомости</h2><button type="button" data-close aria-label="Закрыть">×</button>
+</header>
+<div class="fields"><p>Расхождения будут внесены в журнал движения, а учётные остатки обновятся.</p>
+</div>
+<footer><button type="button" data-close>Отмена</button><button type="submit" disabled>Подтвердить корректировки</button>
+</footer>
+</form>
+</dialog>
+</main>
+</div>
+</body>
+</html>

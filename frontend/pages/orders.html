@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Заказы — КофеСмена</title>
+<link rel="stylesheet" href="../styles/styles.css">
+<script src="../scripts/app.js" defer>
+</script>
+</head>
+<body data-page="orders">
+<header class="top"><a class="brand" href="orders.html"><span class="mark" aria-hidden="true">К</span> КофеСмена</a><span class="top-label">Бариста</span>
+</header>
+<div class="layout">
+<aside class="side">
+<nav aria-label="Разделы"><a href="#dashboard" data-section="dashboard">Заказы текущей смены</a>
+</nav><a class="exit" href="../index.html">Выйти <span aria-hidden="true">↗</span></a>
+</aside>
+<main id="main">
+<section id="dashboard" class="screen" hidden>
+<div class="page-heading">
+<div>
+<h1>Заказы</h1><p>Текущая смена</p>
+</div>
+<div class="actions"><button type="button" data-open="order-form">+ Новый заказ</button>
+</div>
+</div>
+<div class="toolbar">
+<div class="tabs" aria-label="Статус заказа"><button type="button" data-order-filter="active" disabled>Активные</button><button type="button" data-order-filter="new" disabled>Новые</button><button type="button" data-order-filter="work" disabled>В работе</button><button type="button" data-order-filter="done" disabled>Завершённые</button><button type="button" data-order-filter="cancel" disabled>Отменённые</button>
+</div>
+<label>Поиск заказа<input name="query" type="search" data-filter disabled placeholder="Номер или позиция">
+</label>
+</div>
+<p class="pad" id="orders">Заказов нет</p>
+</section>
+<dialog id="order-form" class="order-compose" aria-labelledby="order-form-title">
+<form data-action="order-form">
+<header>
+<h2 id="order-form-title">Состав заказа</h2><button type="button" data-close aria-label="Закрыть">×</button>
+</header>
+<div class="fields"><input type="hidden" name="id">
+<div class="product-grid" id="order-items" aria-label="Позиции заказа">
+<div class="cart-item"><button type="button" class="add-tile" data-open="order-catalog" aria-label="Открыть меню">+</button><span class="product-label">Открыть меню</span></div>
+</div>
+<label>Пожелания<textarea name="note" rows="2"></textarea>
+</label>
+</div>
+<footer><button type="button" data-close>Отменить</button><button type="submit" id="save-order" disabled>Создать заказ</button>
+</footer>
+</form>
+</dialog>
+<dialog id="order-catalog" class="catalog-dialog" aria-labelledby="catalog-title">
+<form>
+<header><h2 id="catalog-title">Добавить позицию</h2><button type="button" data-close aria-label="Закрыть">×</button></header>
+<div class="fields">
+<div id="catalog-categories" class="tabs" aria-label="Категории меню"></div>
+<p id="catalog-items">В меню пока нет позиций.</p>
+</div>
+</form>
+</dialog>
+</main>
+</div>
+</body>
+</html>

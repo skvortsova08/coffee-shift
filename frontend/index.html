@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вход — КофеСмена</title>
+<link rel="stylesheet" href="styles/styles.css">
+<script src="scripts/app.js" defer>
+</script></head>
+<body data-page="login">
+<header class="top"><a class="brand" href="index.html"><span class="mark" aria-hidden="true">К</span> КофеСмена</a><span class="top-label">Рабочее место кофейни</span>
+</header>
+<main class="login">
+<section class="login-card"><p class="eyebrow">COFFEE SHIFT</p>
+<h1>Вход в систему</h1><p>Рабочее место сотрудника кофейни</p>
+<form id="login-form">
+<div class="fields">
+<label>Логин<input name="username" type="text" autocomplete="username" placeholder="Введите логин">
+</label>
+<label>Пароль<input name="password" type="password" autocomplete="current-password" placeholder="Введите пароль">
+</label>
+<button type="submit" disabled>Войти</button>
+</div>
+</form><button type="button" class="access-link" data-open="set-password">Задать пароль по коду</button>
+<dialog id="set-password" aria-labelledby="set-password-title">
+<form id="set-password-form">
+<header><h2 id="set-password-title">Задать пароль по коду</h2><button type="button" data-close aria-label="Закрыть">×</button></header>
+<div class="fields">
+<label>Логин<input name="login" autocomplete="username" required></label>
+<label>Одноразовый код<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" required></label>
+<label>Новый пароль<input type="password" name="password" autocomplete="new-password" required></label>
+
+</div>
+<footer><button type="button" data-close>Закрыть</button><button type="submit" disabled>Задать пароль</button></footer>
+</form>
+</dialog>
+<nav class="fields preview-links" aria-label="Просмотр рабочих экранов">
+<p class="login-note">Вход будет доступен после подключения сервера. Пока можно открыть рабочие экраны.</p>
+<a href="pages/orders.html">Бариста</a>
+<a href="pages/stock.html">Кладовщик</a>
+<a href="pages/management.html">Администратор</a>
+</nav>
+</section>
+</main>
+</body>
+</html>
