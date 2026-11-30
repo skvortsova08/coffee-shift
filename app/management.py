@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field, field_validator
 
 from .auth import allow, password_hash
 from .db import database, one, rows, run, value
-from .orders import list_orders
+from .orders import allows_toppings, list_orders
 
 router = APIRouter()
 admin = allow("administrator")
@@ -47,6 +47,8 @@ def menu(user=Depends(menu_view), db=Depends(database, scope="function")):
             OR EXISTS (SELECT 1 FROM toppings WHERE ingredient_id = i.id))
         ORDER BY i.name
     """)
+    for product in products:
+        product["allows_toppings"] = allows_toppings(product["category"])
     return {"categories": categories, "products": products, "options": options}
 
 

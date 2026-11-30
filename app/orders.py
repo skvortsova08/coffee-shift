@@ -91,6 +91,10 @@ class Order(BaseModel):
     items: list[Item] = Field(min_length=1, max_length=100)
 
 
+def allows_toppings(category: str) -> bool:
+    return category.strip().casefold() == "кофе"
+
+
 def status_locked(db, order_id):
     one(db, "SELECT id FROM orders WHERE id = :id FOR UPDATE", id=order_id)
     return value(db, """
@@ -119,7 +123,7 @@ def save_items(db, order_id, items):
 
     for item in items:
         product = one(db, """
-            SELECT p.price, p.name, (
+            SELECT p.price, p.name, c.name AS category, (
                 SELECT id FROM recipe_versions WHERE menu_item_id = p.id
                 AND published_at IS NOT NULL ORDER BY version_no DESC LIMIT 1
             ) AS recipe_id
@@ -128,6 +132,8 @@ def save_items(db, order_id, items):
         """, id=item.menu_item_id)
         if product["recipe_id"] is None:
             raise HTTPException(409, "Для позиции нет техкарты: " + product["name"])
+        if item.toppings and not allows_toppings(product["category"]):
+            raise HTTPException(422, "Топпинги доступны только для кофе")
         if item.milk_ingredient_id is not None:
             one(db, """
                 SELECT m.ingredient_id FROM milk_types m JOIN ingredients i ON i.id = m.ingredient_id

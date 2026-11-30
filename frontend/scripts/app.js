@@ -224,8 +224,10 @@ function openOrder(order) {
   $('#save-order').textContent = order ? 'Сохранить заказ' : 'Создать заказ';
   $$('#order-items .order-line').forEach((line) => line.remove());
   for (const item of order?.items || []) {
+    const product = state.menu.products.find((p) => p.id === item.menu_item_id);
     addOrderLine({ id: item.menu_item_id, name: item.name, price: item.unit_price,
-      uses_milk: Boolean(item.milk_ingredient_id) || state.menu.products.some((p) => p.id === item.menu_item_id && p.uses_milk) }, item);
+      uses_milk: Boolean(item.milk_ingredient_id) || product?.uses_milk,
+      allows_toppings: product?.allows_toppings }, item);
   }
   recalculateOrder();
   form.oninput = recalculateOrder;
@@ -239,7 +241,7 @@ function recalculateOrder() {
 }
 
 function addOrderLine(product, item = {}) {
-  const line = el('div', null, 'order-line fields panel pad');
+  const line = el('div', null, 'order-line panel');
   line.dataset.product = product.id;
   line.dataset.price = product.price;
   const quantity = numberInput(item.quantity ?? 1, 1, 1, 999);
@@ -249,25 +251,37 @@ function addOrderLine(product, item = {}) {
   notes.className = 'notes';
   notes.maxLength = 300;
   notes.value = item.notes || '';
-  line.append(el('strong', product.name + ' · ' + money(product.price)), field('Количество', quantity), field('Пожелания', notes));
+  const heading = el('div', null, 'order-line-heading');
+  heading.append(el('strong', product.name + ' · ' + money(product.price)),
+    button('Убрать', () => { line.remove(); recalculateOrder(); }));
+  line.append(heading, field('Количество', quantity), field('Пожелания', notes));
   if (product.uses_milk) {
     const milk = el('select', null, 'milk');
     selectOptions(milk, state.menu.options.filter((i) => i.kind === 'milk'), 'По техкарте');
     milk.value = item.milk_ingredient_id || '';
-    line.append(field('Молоко', milk));
+    const milkField = field('Молоко', milk);
+    milkField.className = 'order-line-extra';
+    line.append(milkField);
   }
-  if (product.uses_milk || state.menu.options.some((i) => i.kind === 'topping')) {
-    const extras = el('details');
-    extras.append(el('summary', 'Топпинги'));
-    for (const topping of state.menu.options.filter((i) => i.kind === 'topping')) {
-      const input = numberInput(item.toppings?.find((t) => t.topping_ingredient_id === topping.id)?.quantity_per_drink, 0, 0.001);
-      input.dataset.topping = topping.id;
-      extras.append(field(topping.name + ', мл на порцию', input));
+  const availableToppings = product.allows_toppings ? state.menu.options.filter((i) => i.kind === 'topping') : [];
+  if (availableToppings.length) {
+    const extras = el('fieldset', null, 'order-line-extra drink-choices');
+    const choices = el('div', null, 'choices');
+    for (const topping of availableToppings) {
+      const saved = item.toppings?.find((t) => t.topping_ingredient_id === topping.id);
+      const input = el('input');
+      input.type = 'checkbox';
+      input.value = topping.id;
+      input.checked = Boolean(saved);
+      input.dataset.toppingAmount = saved?.quantity_per_drink ?? '15';
+      const label = el('label');
+      label.append(input, el('span', topping.name + ' · ' + amount(input.dataset.toppingAmount, 'ml')));
+      choices.append(label);
     }
+    extras.append(el('legend', 'Топпинги'), choices);
     line.append(extras);
   }
-  line.append(button('Убрать', () => { line.remove(); recalculateOrder(); }));
-  $('.cart-item', $('#order-items')).before(line);
+  $('#order-items').append(line);
 }
 
 function openCatalog() {
@@ -638,8 +652,8 @@ async function start() {
       items: $$('#order-items .order-line').map((line) => ({
         menu_item_id: Number(line.dataset.product), quantity: Number($('.quantity', line).value),
         notes: $('.notes', line).value, milk_ingredient_id: Number($('.milk', line)?.value) || null,
-        toppings: $$('[data-topping]', line).filter((input) => Number(input.value) > 0)
-          .map((input) => ({ ingredient_id: Number(input.dataset.topping), amount: input.value }))
+        toppings: $$('[data-topping-amount]:checked', line)
+          .map((input) => ({ ingredient_id: Number(input.value), amount: input.dataset.toppingAmount }))
       }))
     }));
   }

@@ -38,10 +38,9 @@
 <header>
 <h2 id="order-form-title">Состав заказа</h2><button type="button" data-close aria-label="Закрыть">×</button>
 </header>
-<div class="fields"><input type="hidden" name="id">
-<div class="product-grid" id="order-items" aria-label="Позиции заказа">
-<div class="cart-item"><button type="button" class="add-tile" data-open="order-catalog" aria-label="Открыть меню">+</button><span class="product-label">Открыть меню</span></div>
-</div>
+<div class="fields order-fields"><input type="hidden" name="id">
+<div id="order-items" aria-label="Позиции заказа"></div>
+<button type="button" class="order-add" data-open="order-catalog">+ Добавить позицию</button>
 </div>
 <footer><strong id="order-total"></strong><button type="button" data-close>Отменить</button><button type="submit" id="save-order" disabled>Создать заказ</button>
 </footer>

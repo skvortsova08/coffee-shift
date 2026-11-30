@@ -10,7 +10,7 @@
 | --- | --- |
 | `app/` | API на FastAPI. `main.py` подключает `auth.py`, `orders.py`, `stock.py` и `management.py` и отдаёт веб-интерфейс. `db.py` подключает PostgreSQL, `requirements.txt` задаёт зависимости Python. |
 | `frontend/` | Страница входа, страницы заказов, склада и администрирования, стили и JavaScript для работы с API. |
-| `coffee_db.sql`, `app/demo.sql` | Схема PostgreSQL и демонстрационные данные. |
+| `scripts/coffee_db.sql`, `app/demo.sql` | Схема PostgreSQL и демонстрационные данные. |
 | `Dockerfile`, `compose.yaml` | Сборка приложения и запуск приложения вместе с PostgreSQL. |
 | `scripts/deploy-ubuntu.sh` | Установка Docker при необходимости и развёртывание проекта на Ubuntu. |
 
@@ -32,7 +32,7 @@ docker compose up --build
 
 На машине, где запущены контейнеры, откройте [КофеСмену](http://localhost:8000) или [документацию API](http://localhost:8000/docs). Для доступа к удалённому серверу выполните на своём компьютере `ssh -L 8000:127.0.0.1:8000 пользователь@сервер` и откройте ту же ссылку.
 
-При первом запуске с пустым томом PostgreSQL выполняет `coffee_db.sql` и `app/demo.sql`. Для учебных учётных записей используется пароль `coffee123`.
+При первом запуске с пустым томом PostgreSQL выполняет `scripts/coffee_db.sql` и `app/demo.sql`. Для учебных учётных записей используется пароль `coffee123`.
 
 | Логин | Роль |
 | --- | --- |

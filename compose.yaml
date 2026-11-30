@@ -19,10 +19,24 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-coffee_demo}
     volumes:
       - coffee_data:/var/lib/postgresql
-      - ./coffee_db.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
-      - ./app/demo.sql:/docker-entrypoint-initdb.d/02-demo.sql:ro
+      - type: bind
+        source: ./scripts/coffee_db.sql
+        target: /docker-entrypoint-initdb.d/01-schema.sql
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./app/demo.sql
+        target: /docker-entrypoint-initdb.d/02-demo.sql
+        read_only: true
+        bind:
+          create_host_path: false
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U coffee -d coffee"]
+      test:
+        - CMD-SHELL
+        - >-
+          pg_isready -h 127.0.0.1 -U coffee -d coffee &&
+          psql -X -U coffee -d coffee -c 'SELECT 1 FROM coffee.sessions LIMIT 0'
       interval: 3s
       timeout: 3s
       retries: 15

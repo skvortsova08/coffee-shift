@@ -156,10 +156,23 @@ dialog .fields { padding: 1.25rem; }
 #issued-code { color: var(--accent); font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 #access-result { padding: .65rem; background: var(--tint); }
 .order-compose, .catalog-dialog { width: min(820px, calc(100% - 2rem)); }
-.order-compose form { display: grid; grid-template-rows: auto 1fr auto; min-height: min(460px, calc(100dvh - 2rem)); }
-.order-compose .fields { align-content: start; }
-.order-compose footer { position: sticky; bottom: 0; background: var(--surface); flex-wrap: wrap; }
+.order-compose form { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; max-height: calc(100dvh - 2rem - 6px); }
+.order-fields { align-content: start; overflow-y: auto; }
+.order-compose footer { background: var(--surface); flex-wrap: wrap; }
 #order-total { margin-right: auto; }
+#order-items { display: grid; gap: .75rem; }
+#order-items:empty { display: none; }
+.order-line.panel {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: .65rem;
+  margin: 0;
+  padding: .85rem;
+}
+.order-line-heading, .order-line-extra { grid-column: 1 / -1; }
+.order-line-heading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.order-line-heading strong { overflow-wrap: anywhere; }
+.order-add { justify-self: start; }
 .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 112px), 132px)); justify-content: center; gap: .8rem; }
 .product-card { display: grid; align-content: start; border: 0; background: transparent; color: var(--ink); padding: 0; text-align: center; }
 .product-tile, .add-tile {
